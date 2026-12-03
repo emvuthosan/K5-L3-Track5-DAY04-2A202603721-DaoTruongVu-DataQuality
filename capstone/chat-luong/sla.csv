@@ -1,1 +1,13 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Hợp lệ,0 dòng/ngày,chan,1,Trưởng khối Tài chính,2,Giám đốc Kinh doanh
+DQ-R02,chuyen_di.gia_cuoc_vnd,Nhất quán,lệch ≤ 1.000 VND ở ≥ 99% chuyến/ngày,chan,1,Trưởng khối Tài chính,2,Kế toán
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,0 dòng/ngày,cach_ly,2,Trưởng phòng Vận hành,8,Data Engineering
+DQ-R04,chuyen_di.trang_thai,Đầy đủ,≤ 0.5% chuyến/ngày,canh_bao,2,Trưởng phòng Vận hành,8,Giám đốc Kinh doanh
+DQ-R05,chuyen_di.tai_xe_id,Duy nhất,0 dòng/ngày,canh_bao,2,Trưởng phòng Quản lý tài xế,8,Nhóm Khoa học dữ liệu
+DQ-R06,chuyen_di.tai_xe_id,Chính xác,0 tài xế/tuần,canh_bao,2,Trưởng phòng Quản lý tài xế,8,Nhóm Khoa học dữ liệu
+DQ-R07,chuyen_di.kenh,Hợp lệ,0 dòng/ngày,cach_ly,2,Giám đốc Kinh doanh,8,Data Engineering
+DQ-R08,thanh_toan.don_vi,Hợp lệ,0 dòng/ngày,chan,1,Trưởng khối Tài chính,2,Giám đốc Kinh doanh
+DQ-R09,thanh_toan.chuyen_id,Nhất quán,0 dòng/ngày,canh_bao,2,Trưởng khối Tài chính,8,Data Engineering
+DQ-R10,chuyen_di.ghi_nhan_luc,Kịp thời,≤ 2 giờ/dòng,canh_bao,2,Trưởng phòng Vận hành,8,Giám đốc Kinh doanh
+DQ-R11,thanh_toan.thanh_toan_id,Duy nhất,0 dòng/ngày,chan,1,Trưởng khối Tài chính,2,Kế toán
+DQ-R12,thanh_toan.so_tien,Đầy đủ,0 dòng/ngày,chan,1,Trưởng khối Tài chính,2,Kế toán

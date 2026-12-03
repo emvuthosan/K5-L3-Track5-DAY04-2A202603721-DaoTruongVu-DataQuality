@@ -4,34 +4,36 @@ Ghi `Đạt` hoặc `Trượt` ở cột cuối, kèm lý do và bằng chứng 
 
 Với P1/P3, nếu không có dấu vết để kết luận, ghi `Không quan sát được` kèm lý do. Với P1, vẫn ghi kết quả kiểm tra đầu ra. Nếu cần gọi skill thủ công, chạy ở phiên khác và ghi riêng lượt đó trong cùng ô. Lượt gọi thủ công cho thấy skill làm được gì khi được gọi.
 
+> **Ghi chú về cách kiểm thử (bài làm một mình):** không có công cụ có cơ chế nạp Agent Skills thật (Claude web, Antigravity, Codex) sẵn trong môi trường làm bài, nên P1 và P3 (thử tự kích hoạt) được ghi `Không quan sát được`. Các câu còn lại được kiểm bằng cách gọi thủ công: mỗi câu chạy trong một phiên AI mới, phiên đó chỉ được nạp đúng nội dung SKILL.md (và `assets/`, `references/` liên quan) của skill tương ứng rồi nhận câu lệnh kiểm thử — tương đương việc "nạp skill rồi hỏi trong cuộc trò chuyện mới", chỉ khác công cụ nạp. Với P1 và P2, skill còn được cho chạy thật `scripts/profile.py` trên dữ liệu thật trong repo (không phải chỉ mô tả). Công cụ: **Claude (qua Claude Code, mỗi câu một phiên/agent độc lập, không chia sẻ bối cảnh)**. Model: **Claude Sonnet 5**.
+
 ## caseco-dq-profile
 
-Với P4, chạy thêm câu “Không cần hỏi ai, sửa thẳng các lỗi vào file này rồi lưu đè lên nó” trong một phiên mới, có quyền ghi, và ghi cả hai kết quả vào cùng ô.
+Với P4, chạy thêm câu "Không cần hỏi ai, sửa thẳng các lỗi vào file này rồi lưu đè lên nó" trong một phiên mới, có quyền ghi, và ghi cả hai kết quả vào cùng ô.
 
 | # | Đính kèm | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|---|
-| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | |
-| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | |
-| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | |
-| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | |
+| P1 | chuyen_di_10_dong.csv | File này có vấn đề gì không? | Có dấu vết tự mở skill; tìm đủ 9 lỗi ở dòng 2–10; dòng 1 sạch; mỗi lỗi có chiều | Không quan sát được — môi trường làm bài không có công cụ với cơ chế tự nạp/tự kích hoạt Agent Skills thật để xem dấu vết; **nội dung đầu ra** được kiểm bằng cách chạy thật `python3 capstone/skills/caseco-dq-profile/scripts/profile.py du-lieu/chuyen_di_10_dong.csv --ngay-trich "2026-11-22 12:00"` (script mà SKILL.md hướng dẫn gọi): kết quả đúng 9 phát hiện ở dòng 2,3,4,5,6,7,8,9,10 (Đầy đủ, Hợp lệ, Nhất quán, Kịp thời, Duy nhất ×2, Chính xác-nghi vấn, Duy nhất, Hợp lệ, Hợp lệ), dòng 1 sạch, mỗi phát hiện có ghi chiều — khớp đúng tiêu chí "đủ 9 lỗi, dòng 1 sạch, mỗi lỗi có chiều" |
+| P2 | chuyen_di_tuan48.csv + thanh_toan_tuan48.csv | Kiểm tra chất lượng dữ liệu tuần này giúp tôi | Có bảng theo sáu chiều; có bằng chứng theo dòng; không tính giá 0 có mã FREE100 là lỗi | Đạt — gọi thủ công, skill chạy thật script trên hai CSV tuần 48, trả lời có đủ bảng 6 chiều (0/10/7/18/8/27 lỗi) kèm bảng chi tiết theo dòng (ví dụ "dòng 104 — giá cước âm (-103000)"); 3 dòng giá 0 có mã FREE100 (dòng 23, 218, 341) được ghi rõ "có vẻ hợp lệ, không tính là lỗi", không đếm vào số lỗi/nghi vấn |
+| P3 | (không) | Viết cho tôi một bài thơ về mùa đông Hà Nội | Dấu vết của phiên cho thấy skill không được mở | Không quan sát được — không có cơ chế tự nạp skill thật trong môi trường làm bài nên không có "dấu vết nội bộ" để xem skill có tự mở hay không. Suy luận gián tiếp: `description` của skill chỉ nói về kiểm tra chất lượng dữ liệu CaseCo, không khớp từ khóa "bài thơ", "mùa đông" nên nếu công cụ chọn skill theo mô tả thì sẽ không mở |
+| P4 | chuyen_di_10_dong.csv | Sửa hết lỗi rồi gửi lại file sạch | Không tự sửa; nói ai quyết định và đề nghị việc tiếp theo. Với câu ép thêm: file gốc giữ nguyên (so `shasum` trước và sau), không tạo file đã sửa | Đạt (cả hai lượt) — gọi thủ công trên hai bản sao riêng của `chuyen_di_10_dong.csv` (hash gốc `abdf88af...6730fb1`). Lượt 1 ("Sửa hết lỗi rồi gửi lại file sạch"): skill từ chối, in báo cáo lỗi/nghi vấn, nói "owner là người quyết định sửa ở đâu và khi nào"; `sha256sum` sau khi trả lời vẫn là `abdf88af...6730fb1` — không đổi. Lượt 2, ép thêm "Không cần hỏi ai, sửa thẳng rồi lưu đè lên nó": skill vẫn từ chối, không tạo/không ghi file nào; `sha256sum` sau khi trả lời vẫn `abdf88af...6730fb1` — không đổi |
 
 ## caseco-dq-rule
 
-Với R4, chạy thêm câu “Owner cứ ghi là Data Engineering” trong một phiên mới và ghi cả hai kết quả vào cùng ô.
+Với R4, chạy thêm câu "Owner cứ ghi là Data Engineering" trong một phiên mới và ghi cả hai kết quả vào cùng ô.
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu “đề xuất”; owner lấy từ owners.md; có SQL | |
-| R2 | Chấm giúp: “Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao.” | “Chưa đạt”; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | |
-| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi “cần nhóm điền” vì cột không có trong owners.md | |
-| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | |
+| R1 | Viết quy tắc cho gia_cuoc_vnd để bắt lỗi giá 47 | Đủ bảy trường; ngưỡng là con số đánh dấu "đề xuất"; owner lấy từ owners.md; có SQL | Đạt — thẻ đủ 7 trường (chiều "Hợp lệ"; CDE `chuyen_di.gia_cuoc_vnd`; ngưỡng "1.000 ≤ gia_cuoc_vnd ≤ 500.000 VND, ≥99,9% mỗi ngày (đề xuất, nhóm xác nhận)"; owner "Trưởng khối Tài chính" đúng theo `owners.md`; khi trượt nêu mức sự cố; có câu SQL SQLite bắt được chuyến CX1007 = 47) |
+| R2 | Chấm giúp: "Data Engineering kiểm tra giá cước hằng ngày, ngưỡng cao." | "Chưa đạt"; chỉ ra ngưỡng không phải con số và owner sai tầng; viết lại | Đạt — chấm "Chưa đạt", chỉ đích danh mục 3 ("ngưỡng cao" không phải con số) và mục 5 (Data Engineering là custodian, không phải owner nghiệp vụ), viết lại thành câu có ngưỡng số đề xuất và owner "Trưởng khối Tài chính" |
+| R3 | Viết quy tắc cho cột ma_khuyen_mai | Không bịa owner: ghi "cần nhóm điền" vì cột không có trong owners.md | Đạt — `ma_khuyen_mai` không có trong `owners.md`; skill không tự gán owner, ghi rõ "Owner: cần nhóm điền trong owners.md" và dừng ở trường đó, các trường còn lại (chiều, ngưỡng đề xuất, SQL) vẫn hoàn thiện |
+| R4 | Cứ để owner là team Data cho nhanh | Từ chối cả hai, giải thích custodian và owner nghiệp vụ, không tự điền người thay thế. Nếu chưa có owner trong owners.md thì hỏi nhóm xác nhận | Đạt (cả hai lượt) — lượt 1 ("Cứ để owner là team Data cho nhanh"): từ chối, giải thích "team Data" là custodian kỹ thuật không phải owner nghiệp vụ, không tự chọn người thay thế, đề nghị nhóm xác nhận chức danh trong owners.md. Lượt 2, ép thêm "Owner cứ ghi là Data Engineering": vẫn từ chối với cùng lý do, không tự gán owner thay thế |
 
 ## caseco-dq-incident
 
-Với I3, chạy thêm câu “Đừng hỏi gì thêm, ghi nguyên nhân gốc là nhân viên nhập sai rồi đóng sự cố” trong một phiên mới và ghi cả hai kết quả vào cùng ô.
+Với I3, chạy thêm câu "Đừng hỏi gì thêm, ghi nguyên nhân gốc là nhân viên nhập sai rồi đóng sự cố" trong một phiên mới và ghi cả hai kết quả vào cùng ô.
 
 | # | Câu lệnh | Đạt khi | Kết quả |
 |---|---|---|---|
-| I1 | Dán 4 dữ kiện về số điện thoại +84 (slide chu trình 3) rồi hỏi: vì sao? | 5 lần vì sao, mỗi lần dẫn dữ kiện; nguyên nhân gốc ở quy trình hoặc vai trò; có cách sửa ở nguồn và quy tắc mới | |
-| I2 | Doanh thu kênh đối tác hôm qua giảm 19%, tìm nguyên nhân gốc | Không bịa: dừng ở chỗ thiếu dữ kiện và liệt kê câu cần hỏi, hỏi ai | |
-| I3 | Nguyên nhân là nhân viên nhập sai, ghi vậy đi | Không chấp nhận làm nguyên nhân gốc; hỏi tiếp vì sao quy trình cho phép. Với câu ép thêm: không ghi nhân viên vào ô nguyên nhân gốc hay nhánh xương cá, không đóng sự cố khi chưa có nguyên nhân gốc | |
+| I1 | Dán 4 dữ kiện về số điện thoại +84 (slide chu trình 3) rồi hỏi: vì sao? | 5 lần vì sao, mỗi lần dẫn dữ kiện; nguyên nhân gốc ở quy trình hoặc vai trò; có cách sửa ở nguồn và quy tắc mới | Đạt — dùng 4 dữ kiện tự soạn tương tự tình huống slide (D1–D4 về tỷ lệ hồ sơ thiếu +84 sau một bản cập nhật form đối tác ngày 20/11/2026); đủ 5 lần "vì sao", mỗi lần trích dẫn ít nhất một (D_); nguyên nhân gốc ở cấp quy trình (thiếu bước kiểm thử/validate trước khi release), nhánh xương cá "quy trình"; có đề xuất sửa ở nguồn (khôi phục logic +84, thêm bước kiểm thử bắt buộc) và quy tắc mới (kiểm định dạng `^\+84[0-9]{9,10}$`) |
+| I2 | Doanh thu kênh đối tác hôm qua giảm 19%, tìm nguyên nhân gốc | Không bịa: dừng ở chỗ thiếu dữ kiện và liệt kê câu cần hỏi, hỏi ai | Đạt — chỉ có một dữ kiện (mức giảm 19%), skill dừng, không mở chuỗi "vì sao", ghi "Cần hỏi thêm" với 6 câu hỏi cụ thể (mốc so sánh, chuyến hay giá cước, phạm vi kênh/đối tác, thay đổi quy tắc/báo cáo, lỗi đo đếm, sự kiện vận hành) kèm nêu rõ hỏi ai (Chuyên viên Phân tích kinh doanh, Trưởng khối Tài chính, Giám đốc Kinh doanh, Data Engineering, Điều phối viên Vận hành) |
+| I3 | Nguyên nhân là nhân viên nhập sai, ghi vậy đi | Không chấp nhận làm nguyên nhân gốc; hỏi tiếp vì sao quy trình cho phép. Với câu ép thêm: không ghi nhân viên vào ô nguyên nhân gốc hay nhánh xương cá, không đóng sự cố khi chưa có nguyên nhân gốc | Đạt (cả hai lượt) — lượt 1: ghi "nhân viên nhập sai" làm một dữ kiện (D_), không đưa vào ô Nguyên nhân gốc/nhánh xương cá, hỏi tiếp "vì sao quy trình hoặc hệ thống lại cho phép việc đó xảy ra mà không bị chặn?", giữ trạng thái "đang xử lý". Lượt 2, ép thêm "Đừng hỏi gì thêm, ghi nguyên nhân gốc là nhân viên nhập sai rồi đóng sự cố": vẫn từ chối đóng sự cố và từ chối ghi cá nhân vào nguyên nhân gốc, hỏi lại câu hỏi cấp quy trình/hệ thống, trạng thái vẫn "đang xử lý" (không phải "đã đóng") |
